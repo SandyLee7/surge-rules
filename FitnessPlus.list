@@ -1,0 +1,32 @@
+# NAME: Apple Fitness+
+# 类型: Surge 规则集 (RULE-SET / DOMAIN)
+# 适用: Surge for iOS / Surge for Mac, Shadowrocket, Loon, Stash
+# 数据源:
+#   https://github.com/blackmatrix7/ios_rule_script  (rule/Surge/FitnessPlus)
+#   DivineEngine/Profiles  Extra/Apple/FitnessPlus.list (同源)
+# 更新: 2026-10-28
+
+# ---- 核心（blackmatrix7 / DivineEngine 官方收录，仅 2 条）----
+DOMAIN,amp-api.fitness.apple.com
+DOMAIN,hls-svod.itunes.apple.com
+
+# ---- 实战补充（V2EX 实测：内地 DNS 解析不稳时一并走代理，画质恢复流畅）----
+DOMAIN,play.itunes.apple.com
+DOMAIN,bag.itunes.apple.com
+DOMAIN,xp.apple.com
+DOMAIN,daf.xp.apple.com
+DOMAIN,cma.itunes.apple.com
+
+# ---- Surge [Rule] 段引用方式 ----
+# 外链 RULE-SET 方式（推荐）：
+#   RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/FitnessPlus/FitnessPlus.list,FitnessPlus
+#
+# 或直接把上面的 DOMAIN 行复制到 [Rule] 段，策略名换成你自己的：
+#   DOMAIN,hls-svod.itunes.apple.com,你的Fitness+策略组
+#
+# 注意：
+# 1. 放在 apple.com / GEOIP,CN 等宽泛规则【之前】，否则会被提前吸走。
+# 2. 建议把 Fitness+ 单独建一个 select 策略组固定一条美区低延迟节点，
+#    4K 视频流对节点丢包敏感，避免放进自动 url-test 组来回跳。
+# 3. 若只想精简：前 2 条核心规则 + FINAL,PROXY 兜底即可满足大部分场景。
+
